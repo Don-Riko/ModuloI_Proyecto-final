@@ -1,0 +1,570 @@
+/* ============================================
+   💬 CAJA DE COMENTARIOS — PROYECTO FINAL
+   DEV.F - Módulo I: DOM
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Temas (variables) ── */
+[data-theme="dark"] {
+  --bg-1: #0f172a;
+  --bg-2: #1e293b;
+  --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #172554 100%);
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --danger: #f87171;
+  --like: #fb7185;
+  --star: #fbbf24;
+  --text: #e2e8f0;
+  --text-strong: #ffffff;
+  --text-muted: #94a3b8;
+  --card: rgba(255, 255, 255, 0.05);
+  --field: rgba(0, 0, 0, 0.3);
+  --border: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="light"] {
+  --bg-1: #eef2f7;
+  --bg-2: #dbe4f0;
+  --bg-grad: linear-gradient(135deg, #eef2f7 0%, #e2e8f0 50%, #dbeafe 100%);
+  --accent: #0284c7;
+  --accent-2: #6366f1;
+  --danger: #dc2626;
+  --like: #e11d48;
+  --star: #d97706;
+  --text: #1e293b;
+  --text-strong: #0f172a;
+  --text-muted: #64748b;
+  --card: rgba(255, 255, 255, 0.75);
+  --field: rgba(255, 255, 255, 0.9);
+  --border: rgba(100, 116, 139, 0.25);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-grad);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  line-height: 1.5;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+header {
+  margin-bottom: 2rem;
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+header h1 {
+  font-size: 2.1rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.3rem;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.btn-tema {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.btn-tema:hover {
+  transform: rotate(20deg) scale(1.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Secciones ── */
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.section-title .icon {
+  font-size: 1.35rem;
+}
+
+/* ── Formulario ── */
+.comentario-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.input-group input[type="text"],
+.input-group textarea {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--field);
+  color: var(--text-strong);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  width: 100%;
+  resize: vertical;
+}
+
+.input-group input[type="text"]:focus,
+.input-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+.input-group textarea.error {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+}
+
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.2rem;
+}
+
+.error-msg {
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+.char-counter {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.char-counter.limit {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* ── Rating con estrellas (input) ── */
+.rating-input {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.rating-input .star {
+  background: none;
+  border: none;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--border);
+  cursor: pointer;
+  padding: 0 0.05rem;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.rating-input .star:hover {
+  transform: scale(1.2);
+}
+
+.rating-input .star.active {
+  color: var(--star);
+}
+
+.rating-hint {
+  margin-left: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ── Botones ── */
+.btn {
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  padding: 0.7rem 1.4rem;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0f172a;
+  align-self: flex-start;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+/* ── Header de comentarios ── */
+.comentarios-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.comentarios-header .section-title {
+  margin-bottom: 0;
+}
+
+.comentarios-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.badge {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ── Toolbar (búsqueda / filtro / orden) ── */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.toolbar-search {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.toolbar-search .search-icon {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.toolbar-search input {
+  width: 100%;
+  padding: 0.6rem 0.9rem 0.6rem 2.2rem;
+  border: 1px solid var(--border);
+  background: var(--field);
+  color: var(--text-strong);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.25s;
+}
+
+.toolbar-search input:focus {
+  border-color: var(--accent);
+}
+
+.toolbar-selects {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.select-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.select-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.select-wrap select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  background: var(--field);
+  color: var(--text-strong);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.select-wrap select:focus {
+  border-color: var(--accent);
+}
+
+/* ── Lista de comentarios ── */
+.comentarios-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.comentario-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  animation: slideIn 0.35s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.comentario-item.saliendo {
+  animation: slideOut 0.3s ease forwards;
+}
+
+@keyframes slideOut {
+  to { opacity: 0; transform: translateX(20px); height: 0; padding: 0; margin: 0; }
+}
+
+.comentario-avatar {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0f172a;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.comentario-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.comentario-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+
+.comentario-autor {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.comentario-estrellas {
+  color: var(--star);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.comentario-fecha {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.comentario-editado {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.comentario-texto {
+  color: var(--text);
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin-bottom: 0.6rem;
+}
+
+/* ── Editor en línea ── */
+.comentario-editor {
+  margin-bottom: 0.6rem;
+}
+
+.editor-textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--accent);
+  background: var(--field);
+  color: var(--text-strong);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Acciones del comentario ── */
+.comentario-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.accion-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.82rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.1s;
+}
+
+.accion-btn:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.accion-btn:active {
+  transform: scale(0.95);
+}
+
+.accion-like.liked {
+  color: var(--like);
+  border-color: var(--like);
+  background: rgba(251, 113, 133, 0.12);
+}
+
+.accion-danger:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: rgba(248, 113, 113, 0.12);
+}
+
+/* ── Estado vacío ── */
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.empty-state .emoji {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ── Responsividad ── */
+@media (max-width: 560px) {
+  header h1 { font-size: 1.6rem; }
+  .section { padding: 1.2rem; }
+  .btn-primary { align-self: stretch; text-align: center; }
+  .comentarios-header { flex-direction: column; align-items: flex-start; }
+  .comentarios-actions { width: 100%; justify-content: space-between; }
+  .toolbar-selects { width: 100%; }
+  .toolbar-selects .select-wrap { flex: 1; }
+  .toolbar-selects select { width: 100%; }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💬 Caja de Comentarios — Proyecto Final (DOM)</title>
+  <link rel="stylesheet" href="css/styles.css?v=1" />
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>💬 Caja de Comentarios</h1>
+          <p>DEV.F - Módulo I: Proyecto Final</p>
+        </div>
+        <button id="btnTema" class="btn-tema" title="Cambiar tema" aria-label="Cambiar tema claro/oscuro">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- SECCIÓN: FORMULARIO -->
+    <section class="section">
+      <h2 class="section-title"><span class="icon">✍️</span> Deja tu comentario</h2>
+
+      <form id="comentarioForm" class="comentario-form" novalidate>
+        <div class="input-group">
+          <label for="inputAutor">👤 Nombre (opcional)</label>
+          <input type="text" id="inputAutor" placeholder="Anónimo" maxlength="40" />
+        </div>
+
+        <!-- ⭐ Rating con estrellas -->
+        <div class="input-group">
+          <label>⭐ Calificación</label>
+          <div class="rating-input" id="ratingInput" role="radiogroup" aria-label="Calificación">
+            <button type="button" class="star" data-value="1" aria-label="1 estrella">★</button>
+            <button type="button" class="star" data-value="2" aria-label="2 estrellas">★</button>
+            <button type="button" class="star" data-value="3" aria-label="3 estrellas">★</button>
+            <button type="button" class="star" data-value="4" aria-label="4 estrellas">★</button>
+            <button type="button" class="star" data-value="5" aria-label="5 estrellas">★</button>
+            <span class="rating-hint" id="ratingHint">Sin calificar</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="inputComentario">💬 Comentario *</label>
+          <textarea
+            id="inputComentario"
+            placeholder="Escribe tu comentario aquí..."
+            rows="3"
+            maxlength="280"
+            required
+          ></textarea>
+          <div class="form-footer">
+            <span class="error-msg" id="errorMsg"></span>
+            <span class="char-counter" id="charCounter">0 / 280</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btnAgregar">
+          ➕ Agregar comentario
+        </button>
+      </form>
+    </section>
+
+    <!-- SECCIÓN: COMENTARIOS -->
+    <section class="section">
+      <div class="comentarios-header">
+        <h2 class="section-title"><span class="icon">🗒️</span> Comentarios</h2>
+        <div class="comentarios-actions">
+          <span class="badge" id="contador">0 comentarios</span>
+          <button class="btn btn-ghost btn-sm" id="btnLimpiar" title="Eliminar todos los comentarios">
+            🧹 Limpiar todo
+          </button>
+        </div>
+      </div>
+
+      <!-- 🔍 Barra de herramientas: búsqueda, filtro, orden -->
+      <div class="toolbar">
+        <div class="toolbar-search">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="inputBuscar" placeholder="Buscar en comentarios o autor..." aria-label="Buscar comentarios" />
+        </div>
+        <div class="toolbar-selects">
+          <label class="select-wrap">
+            <span class="select-label">Filtrar</span>
+            <select id="selectFiltro" aria-label="Filtrar por calificación">
+              <option value="all">Todas las ⭐</option>
+              <option value="5">5 estrellas</option>
+              <option value="4">4+ estrellas</option>
+              <option value="3">3+ estrellas</option>
+              <option value="unrated">Sin calificar</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span class="select-label">Ordenar</span>
+            <select id="selectOrden" aria-label="Ordenar comentarios">
+              <option value="recent">Más recientes</option>
+              <option value="old">Más antiguos</option>
+              <option value="likes">Más gustados</option>
+              <option value="rating">Mejor calificados</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Aquí se insertan los comentarios dinámicamente (DOM) -->
+      <ul class="comentarios-lista" id="comentariosLista"></ul>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        Hecho con 💬 para
+        <a href="https://github.com/Don-Riko/ModuloI_Proyecto-final" target="_blank" rel="noopener">
+          DEV.F - Módulo I · Proyecto Final
+        </a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Plantilla de comentario (clonada por JS) -->
+  <template id="comentarioTemplate">
+    <li class="comentario-item">
+      <div class="comentario-avatar" data-avatar></div>
+      <div class="comentario-body">
+        <div class="comentario-meta">
+          <span class="comentario-autor" data-autor></span>
+          <span class="comentario-estrellas" data-estrellas></span>
+          <span class="comentario-fecha" data-fecha></span>
+          <span class="comentario-editado" data-editado hidden>(editado)</span>
+        </div>
+
+        <!-- Vista de texto -->
+        <p class="comentario-texto" data-texto></p>
+
+        <!-- Editor en línea (oculto por defecto) -->
+        <div class="comentario-editor" data-editor hidden>
+          <textarea class="editor-textarea" data-editor-textarea maxlength="280" rows="3"></textarea>
+          <div class="editor-actions">
+            <button class="btn btn-primary btn-sm" data-guardar>💾 Guardar</button>
+            <button class="btn btn-ghost btn-sm" data-cancelar>✕ Cancelar</button>
+          </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="comentario-acciones">
+          <button class="accion-btn accion-like" data-like title="Me gusta">
+            🤍 <span data-like-count>0</span>
+          </button>
+          <button class="accion-btn" data-editar title="Editar comentario">✏️ Editar</button>
+          <button class="accion-btn accion-danger" data-eliminar title="Eliminar comentario">🗑️ Eliminar</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
