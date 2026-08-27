@@ -42,13 +42,15 @@ const ratingInput = document.getElementById("ratingInput");
 const ratingHint = document.getElementById("ratingHint");
 const estrellas = Array.from(ratingInput.querySelectorAll(".star"));
 
+const inputObra = document.getElementById("inputObra");
 const inputBuscar = document.getElementById("inputBuscar");
+const selectObra = document.getElementById("selectObra");
 const selectFiltro = document.getElementById("selectFiltro");
 const selectOrden = document.getElementById("selectOrden");
 const btnTema = document.getElementById("btnTema");
 
 const MAX_CHARS = 280;
-const STORAGE_KEY = "proyectoFinalComentarios.v1";
+const STORAGE_KEY = "proyectoFinalComentarios.v2";
 const TEMA_KEY = "proyectoFinalTema.v1";
 
 // ─────────────────────────────────────────────
@@ -72,7 +74,8 @@ function cargarComentarios() {
     {
       id: generarId(),
       autor: "Ada Lovelace",
-      texto: "¡Excelente proyecto final para practicar el DOM! 🎉",
+      obra: "Cien años de soledad",
+      texto: "¡Una obra maestra! Excelente para practicar el DOM. 🎉",
       rating: 5,
       likes: 3,
       liked: false,
@@ -82,6 +85,7 @@ function cargarComentarios() {
     {
       id: generarId(),
       autor: "Grace Hopper",
+      obra: "Interestelar",
       texto: "Me gustó poder editar y dar like a los comentarios.",
       rating: 4,
       likes: 1,
@@ -92,7 +96,8 @@ function cargarComentarios() {
     {
       id: generarId(),
       autor: "",
-      texto: "Escribe un comentario, califícalo con estrellas y aparecerá aquí abajo.",
+      obra: "",
+      texto: "Selecciona una obra, escribe un comentario, califícalo con estrellas y aparecerá aquí abajo.",
       rating: 0,
       likes: 0,
       liked: false,
@@ -182,14 +187,18 @@ function comentariosVisibles() {
   const q = normalizar(inputBuscar.value.trim());
   const filtro = selectFiltro.value;
   const orden = selectOrden.value;
+  const obra = selectObra.value;
 
   let resultado = comentarios.filter((c) => {
-    // Búsqueda por texto o autor
+    // Búsqueda por texto, autor u obra
     if (q) {
       const enTexto = normalizar(c.texto).includes(q);
       const enAutor = normalizar(c.autor).includes(q);
-      if (!enTexto && !enAutor) return false;
+      const enObra = normalizar(c.obra).includes(q);
+      if (!enTexto && !enAutor && !enObra) return false;
     }
+    // Filtro por obra
+    if (obra !== "all" && (c.obra || "") !== obra) return false;
     // Filtro por calificación
     if (filtro === "unrated") return !c.rating;
     if (filtro !== "all") return c.rating >= Number(filtro);
@@ -222,6 +231,15 @@ function crearNodoComentario(c) {
   nodo.querySelector("[data-fecha]").textContent = "🕒 " + formatearFecha(c.fecha);
   nodo.querySelector("[data-texto]").textContent = c.texto;
 
+  // Chip de la obra (si tiene)
+  const obraEl = nodo.querySelector("[data-obra]");
+  if (c.obra && c.obra.trim() !== "") {
+    obraEl.textContent = "🎬 " + c.obra;
+    obraEl.hidden = false;
+  } else {
+    obraEl.hidden = true;
+  }
+
   // Marca "editado"
   const editado = nodo.querySelector("[data-editado]");
   editado.hidden = !c.editado;
@@ -243,8 +261,29 @@ function crearNodoComentario(c) {
   return nodo;
 }
 
+/** Rellena el selector de filtro por obra con las obras existentes. */
+function poblarFiltroObras() {
+  const seleccionActual = selectObra.value;
+  // Obras únicas presentes en los comentarios
+  const obras = [...new Set(comentarios.map((c) => c.obra).filter((o) => o && o.trim() !== ""))].sort();
+
+  selectObra.innerHTML = '<option value="all">Todas las obras</option>';
+  obras.forEach((obra) => {
+    const opt = document.createElement("option");
+    opt.value = obra;
+    opt.textContent = obra;
+    selectObra.appendChild(opt);
+  });
+
+  // Restaura selección si sigue disponible
+  if (seleccionActual && [...selectObra.options].some((o) => o.value === seleccionActual)) {
+    selectObra.value = seleccionActual;
+  }
+}
+
 /** Dibuja toda la lista de comentarios en el DOM. */
 function renderComentarios() {
+  poblarFiltroObras();
   lista.innerHTML = "";
 
   const visibles = comentariosVisibles();
@@ -279,10 +318,11 @@ function actualizarContador() {
 // ─────────────────────────────────────────────
 // ➕ AGREGAR COMENTARIO
 // ─────────────────────────────────────────────
-function agregarComentario(autor, texto, rating) {
+function agregarComentario(autor, texto, rating, obra) {
   comentarios.push({
     id: generarId(),
     autor: autor.trim(),
+    obra: (obra || "").trim(),
     texto: texto.trim(),
     rating: rating,
     likes: 0,
@@ -444,10 +484,11 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
-  agregarComentario(inputAutor.value, inputComentario.value, ratingSeleccionado);
+  agregarComentario(inputAutor.value, inputComentario.value, ratingSeleccionado, inputObra.value);
 
   // Limpiar el formulario
   inputComentario.value = "";
+  inputObra.value = "";
   ratingSeleccionado = 0;
   pintarEstrellasForm(0);
   mostrarError(null);
@@ -466,8 +507,9 @@ inputComentario.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") form.requestSubmit();
 });
 
-// Toolbar: búsqueda, filtro y orden
+// Toolbar: búsqueda, obra, filtro y orden
 inputBuscar.addEventListener("input", renderComentarios);
+selectObra.addEventListener("change", renderComentarios);
 selectFiltro.addEventListener("change", renderComentarios);
 selectOrden.addEventListener("change", renderComentarios);
 

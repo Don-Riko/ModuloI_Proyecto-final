@@ -300,18 +300,18 @@ header p {
   white-space: nowrap;
 }
 
-/* ── Toolbar (búsqueda / filtro / orden) ── */
+/* ── Toolbar (búsqueda arriba / filtros abajo) ── */
 .toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 0.8rem;
   margin-bottom: 1.2rem;
 }
 
+/* Búsqueda ocupa toda la fila superior */
 .toolbar-search {
   position: relative;
-  flex: 1;
-  min-width: 200px;
+  width: 100%;
 }
 
 .toolbar-search .search-icon {
@@ -342,6 +342,7 @@ header p {
 
 .toolbar-selects {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
 }
 
@@ -349,6 +350,12 @@ header p {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  flex: 1;
+  min-width: 140px;
+}
+
+.select-wrap select {
+  width: 100%;
 }
 
 .select-label {
@@ -453,6 +460,19 @@ header p {
   font-size: 0.72rem;
   color: var(--text-muted);
   font-style: italic;
+}
+
+/* Chip de la obra calificada */
+.comentario-obra {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.15rem 0.6rem;
 }
 
 .comentario-texto {

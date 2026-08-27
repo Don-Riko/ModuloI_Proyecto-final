@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>💬 Caja de Comentarios — Proyecto Final (DOM)</title>
-  <link rel="stylesheet" href="css/styles.css?v=1" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
 </head>
 <body>
   <div class="container">
@@ -29,6 +29,22 @@
         <div class="input-group">
           <label for="inputAutor">👤 Nombre (opcional)</label>
           <input type="text" id="inputAutor" placeholder="Anónimo" maxlength="40" />
+        </div>
+
+        <!-- 🎬 Obra a calificar -->
+        <div class="input-group">
+          <label for="inputObra">🎬 Obra a calificar</label>
+          <select id="inputObra">
+            <option value="">— Selecciona una obra —</option>
+            <option value="Cien años de soledad">📖 Cien años de soledad</option>
+            <option value="El principito">📖 El principito</option>
+            <option value="1984">📖 1984</option>
+            <option value="Interestelar">🎬 Interestelar</option>
+            <option value="El Padrino">🎬 El Padrino</option>
+            <option value="Breaking Bad">📺 Breaking Bad</option>
+            <option value="The Legend of Zelda">🎮 The Legend of Zelda</option>
+            <option value="Otra">✨ Otra</option>
+          </select>
         </div>
 
         <!-- ⭐ Rating con estrellas -->
@@ -77,13 +93,22 @@
         </div>
       </div>
 
-      <!-- 🔍 Barra de herramientas: búsqueda, filtro, orden -->
+      <!-- 🔍 Barra de herramientas -->
       <div class="toolbar">
+        <!-- Búsqueda: fila superior propia -->
         <div class="toolbar-search">
           <span class="search-icon" aria-hidden="true">🔍</span>
           <input type="search" id="inputBuscar" placeholder="Buscar en comentarios o autor..." aria-label="Buscar comentarios" />
         </div>
+
+        <!-- Filtros y orden: fila inferior -->
         <div class="toolbar-selects">
+          <label class="select-wrap">
+            <span class="select-label">Obra</span>
+            <select id="selectObra" aria-label="Filtrar por obra">
+              <option value="all">Todas las obras</option>
+            </select>
+          </label>
           <label class="select-wrap">
             <span class="select-label">Filtrar</span>
             <select id="selectFiltro" aria-label="Filtrar por calificación">
@@ -132,6 +157,7 @@
           <span class="comentario-fecha" data-fecha></span>
           <span class="comentario-editado" data-editado hidden>(editado)</span>
         </div>
+        <span class="comentario-obra" data-obra hidden></span>
 
         <!-- Vista de texto -->
         <p class="comentario-texto" data-texto></p>
@@ -157,6 +183,6 @@
     </li>
   </template>
 
-  <script src="js/app.js?v=1"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>
